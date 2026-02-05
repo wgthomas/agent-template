@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  agent:
+    build: .
+    container_name: agent
+    restart: unless-stopped
+    ports:
+      - "${AGENT_PORT:-7860}:7860"
+    environment:
+      # LLM — point at any OpenAI-compatible endpoint
+      AGENT_LLM_BASE_URL: "${LLM_BASE_URL:-http://localhost:1234/v1}"
+      AGENT_LLM_MODEL: "${LLM_MODEL:-local-model}"
+      AGENT_LLM_API_KEY: "${LLM_API_KEY:-not-needed}"
+      AGENT_LLM_MAX_TOKENS: "4096"
+      AGENT_LLM_TEMPERATURE: "0.1"
+
+      # Backend API (cybertron-memory, or your own)
+      AGENT_BACKEND_URL: "${BACKEND_URL:-http://localhost:8000}"
+      AGENT_BACKEND_TIMEOUT: "120"
+
+      # Agent identity
+      AGENT_AGENT_NAME: "${AGENT_NAME:-Agent}"
+      AGENT_AGENT_DESCRIPTION: "${AGENT_DESCRIPTION:-AI-powered assistant}"
+      AGENT_LOG_LEVEL: "INFO"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7860/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
