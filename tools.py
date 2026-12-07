@@ -7,7 +7,7 @@ Each tool needs:
   2. An async handler method that executes the tool
   3. Registration in _register_tools()
 
-The default tools wrap a cybertron-memory API. Replace or extend them
+The default tools wrap a cyber-memory API. Replace or extend them
 for your domain. The framework (llm_client, agent, ui) doesn't care
 what the tools do — it just calls them and feeds results back to the LLM.
 """
@@ -63,7 +63,7 @@ class ToolRegistry:
     def _register_tools(self) -> None:
         """Register all available tools.
 
-        Default: cybertron-memory knowledge base tools.
+        Default: cyber-memory knowledge base tools.
         Replace with your domain tools.
         """
 

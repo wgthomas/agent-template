@@ -15,7 +15,7 @@ services:
       AGENT_LLM_MAX_TOKENS: "4096"
       AGENT_LLM_TEMPERATURE: "0.1"
 
-      # Backend API (cybertron-memory, or your own)
+      # Backend API (cyber-memory, or your own)
       AGENT_BACKEND_URL: "${BACKEND_URL:-http://localhost:8000}"
       AGENT_BACKEND_TIMEOUT: "120"
 

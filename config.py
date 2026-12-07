@@ -34,8 +34,8 @@ class AgentConfig(BaseSettings):
 
     # ── Backend API ──────────────────────────────────────────────────────
     # URL of the service your agent talks to.
-    # For cybertron-memory: http://localhost:8000
-    # For TrueNAS: http://truenas:81
+    # For cyber-memory: http://localhost:8000
+    # For another REST service: http://my-service:8080
     # For any REST API your tools wrap.
     backend_url: str = "http://localhost:8000"
     backend_timeout: int = 120
